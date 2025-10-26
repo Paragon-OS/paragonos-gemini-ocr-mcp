@@ -74,7 +74,7 @@ Edit your Claude config (`~/Library/Application Support/Claude/claude_desktop_co
         "--directory",
         "/full/path/to/paragonos-gemini-ocr-mcp",
         "run",
-        "gemini-ocr-mcp.py"
+        "gemini-ocr-mcp"
       ],
       "env": {
         "GEMINI_MODEL": "gemini-2.5-flash-preview-05-20",
@@ -95,7 +95,7 @@ Edit your Claude config (`~/Library/Application Support/Claude/claude_desktop_co
         "--directory",
         "C:\\full\\path\\to\\paragonos-gemini-ocr-mcp",
         "run",
-        "gemini-ocr-mcp.py"
+        "gemini-ocr-mcp"
       ],
       "env": {
         "GEMINI_MODEL": "gemini-2.5-flash-preview-05-20",
