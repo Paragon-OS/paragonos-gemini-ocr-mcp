@@ -1,5 +1,5 @@
 [project]
-name = "gemini-ocr-mcp"
+name = "misc-tools-mcp"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.scripts]
-gemini-ocr-mcp = "gemini_ocr_mcp:main"
+misc-tools-mcp = "misc_tools_mcp:main"
 
 [build-system]
 requires = ["hatchling"]

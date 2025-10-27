@@ -1,11 +1,11 @@
-# Gemini OCR MCP Server
+# Misc Tools MCP Server
 
 **Part of ParagonOS by Metarune Labs Pvt Ltd**
 
 ![MCP Badge](https://badge.mcpx.dev)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green?style=flat-square)](https://opensource.org/licenses/Apache-2.0)
 
-A powerful OCR (Optical Character Recognition) integration for Claude, Cursor, and MCP-compatible clients, leveraging the Google Gemini API. Extract text from images using file paths or base64 encoded strings through the Model Context Protocol.
+A collection of miscellaneous tools for Claude, Cursor, and MCP-compatible clients. Includes OCR (Optical Character Recognition) capabilities leveraging the Google Gemini API. Extract text from images using file paths or base64 encoded strings through the Model Context Protocol.
 
 ## Overview
 
@@ -39,8 +39,8 @@ Convert it to plain text, e.g., `fbVk`
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/Paragon-OS/paragonos-gemini-ocr-mcp.git
-cd paragonos-gemini-ocr-mcp
+git clone https://github.com/Paragon-OS/paragonos-misc-tools-mcp.git
+cd paragonos-misc-tools-mcp
 ```
 
 ### 2. Install UV (if needed)
@@ -68,13 +68,13 @@ Edit your Claude config (`~/Library/Application Support/Claude/claude_desktop_co
 ```json
 {
   "mcpServers": {
-    "paragonos-gemini-ocr": {
+    "paragonos-misc-tools": {
       "command": "uv",
       "args": [
         "--directory",
-        "/full/path/to/paragonos-gemini-ocr-mcp",
+        "/full/path/to/paragonos-misc-tools-mcp",
         "run",
-        "gemini-ocr-mcp"
+        "misc-tools-mcp"
       ],
       "env": {
         "GEMINI_MODEL": "gemini-2.5-flash-preview-05-20",
@@ -89,13 +89,13 @@ Edit your Claude config (`~/Library/Application Support/Claude/claude_desktop_co
 ```json
 {
   "mcpServers": {
-    "paragonos-gemini-ocr": {
+    "paragonos-misc-tools": {
       "command": "uv",
       "args": [
         "--directory",
-        "C:\\full\\path\\to\\paragonos-gemini-ocr-mcp",
+        "C:\\full\\path\\to\\paragonos-misc-tools-mcp",
         "run",
-        "gemini-ocr-mcp"
+        "misc-tools-mcp"
       ],
       "env": {
         "GEMINI_MODEL": "gemini-2.5-flash-preview-05-20",

@@ -8,7 +8,7 @@ from google import genai
 from mcp.server.fastmcp import Image as MCPImage
 
 # Create an MCP server
-mcp = FastMCP("Gemini OCR")
+mcp = FastMCP("Misc Tools")
 
 @mcp.tool(title="OCR Image (Base64)")
 def ocr_image_base64(base64_image: str) -> str:
