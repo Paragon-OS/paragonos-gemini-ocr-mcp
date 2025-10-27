@@ -1,11 +1,14 @@
 """Notion site markdown extraction tools using Playwright."""
 
+import asyncio
 import platform
+from datetime import datetime
+from typing import Any, Dict
 from mcp.server.fastmcp import FastMCP
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
+from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 
 
-def _read_notion_markdown_impl(url: str) -> str:
+async def _read_notion_markdown_impl(url: str) -> str:
     """
     Internal implementation of markdown extraction from a Notion published site.
     
@@ -23,37 +26,37 @@ def _read_notion_markdown_impl(url: str) -> str:
         return "Error: Invalid URL. Only notion.site published URLs are supported."
     
     try:
-        with sync_playwright() as p:
+        async with async_playwright() as p:
             # Launch browser in headless mode with additional args for clipboard access
-            browser = p.chromium.launch(
+            browser = await p.chromium.launch(
                 headless=True,
                 args=['--enable-clipboard-api']
             )
             
             try:
                 # Create a new browser context with clipboard permissions
-                context = browser.new_context(
+                context = await browser.new_context(
                     # Use desktop viewport to ensure proper layout
                     viewport={"width": 1920, "height": 1080},
                     permissions=["clipboard-read", "clipboard-write"]
                 )
                 
                 # Create a new page
-                page = context.new_page()
+                page = await context.new_page()
                 
                 # Navigate to the Notion page with timeout
                 # Use domcontentloaded as networkidle can be too strict for Notion
-                page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                await page.goto(url, wait_until="domcontentloaded", timeout=60000)
                 
                 # Wait for page to fully render (Notion can be slow to render)
                 # Look for the main content area
                 try:
-                    page.wait_for_selector("div.notion-page-content", timeout=10000)
+                    await page.wait_for_selector("div.notion-page-content", timeout=10000)
                 except:
                     # If selector not found, just wait a bit
                     pass
                 
-                page.wait_for_timeout(3000)
+                await page.wait_for_timeout(3000)
                 
                 # Determine the correct modifier key based on OS
                 system = platform.system()
@@ -63,21 +66,21 @@ def _read_notion_markdown_impl(url: str) -> str:
                     modifier = "Control"
                 
                 # Select all text on the page
-                page.keyboard.press(f"{modifier}+KeyA")
+                await page.keyboard.press(f"{modifier}+KeyA")
                 
                 # Wait for selection to complete
-                page.wait_for_timeout(500)
+                await page.wait_for_timeout(500)
                 
                 # Copy the selected text
-                page.keyboard.press(f"{modifier}+KeyC")
+                await page.keyboard.press(f"{modifier}+KeyC")
                 
                 # Wait for clipboard to be populated
-                page.wait_for_timeout(500)
+                await page.wait_for_timeout(500)
                 
                 # Get the clipboard content
                 try:
                     # Try to get clipboard content using Playwright's evaluate
-                    clipboard_content = page.evaluate("""
+                    clipboard_content = await page.evaluate("""
                         () => {
                             return new Promise((resolve) => {
                                 navigator.clipboard.readText().then(
@@ -103,7 +106,7 @@ def _read_notion_markdown_impl(url: str) -> str:
                 return f"Error during page interaction: {str(e)}"
             finally:
                 # Clean up browser resources
-                browser.close()
+                await browser.close()
                 
     except Exception as e:
         return f"Error launching browser: {str(e)}"
@@ -118,7 +121,7 @@ def register_notion_tools(mcp: FastMCP) -> None:
     """
     
     @mcp.tool(title="Read Notion Site Markdown")
-    def read_notion_markdown(notion_url: str) -> str:
+    async def read_notion_markdown(notion_url: str) -> Dict[str, Any]:
         """
         Extracts markdown content from a Notion published site URL by simulating
         the select-all and copy action that Notion provides when you manually copy
@@ -128,11 +131,25 @@ def register_notion_tools(mcp: FastMCP) -> None:
             notion_url: The full URL of the Notion published site (must be notion.site, not notion.so).
 
         Returns:
-            The extracted markdown content as a string.
-            If an error occurs, returns an error message string.
+            A dictionary containing:
+            - "result": The extracted markdown content
+            - "metadata": Dictionary with URL, timestamp, and extraction details
             
         Raises:
             Note: Only notion.site URLs are supported. notion.so URLs will be rejected.
         """
-        return _read_notion_markdown_impl(notion_url)
+        result = await _read_notion_markdown_impl(notion_url)
+        
+        metadata = {
+            "url": notion_url,
+            "timestamp": datetime.now().isoformat(),
+            "extraction_method": "select_all_copy",
+            "platform": platform.system(),
+            "success": not result.startswith("Error")
+        }
+        
+        return {
+            "result": result,
+            "metadata": metadata
+        }
 
