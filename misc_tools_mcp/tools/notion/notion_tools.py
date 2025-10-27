@@ -24,24 +24,36 @@ def _read_notion_markdown_impl(url: str) -> str:
     
     try:
         with sync_playwright() as p:
-            # Launch browser in headless mode
-            browser = p.chromium.launch(headless=True)
+            # Launch browser in headless mode with additional args for clipboard access
+            browser = p.chromium.launch(
+                headless=True,
+                args=['--enable-clipboard-api']
+            )
             
             try:
-                # Create a new browser context
+                # Create a new browser context with clipboard permissions
                 context = browser.new_context(
                     # Use desktop viewport to ensure proper layout
-                    viewport={"width": 1920, "height": 1080}
+                    viewport={"width": 1920, "height": 1080},
+                    permissions=["clipboard-read", "clipboard-write"]
                 )
                 
                 # Create a new page
                 page = context.new_page()
                 
                 # Navigate to the Notion page with timeout
-                page.goto(url, wait_until="networkidle", timeout=30000)
+                # Use domcontentloaded as networkidle can be too strict for Notion
+                page.goto(url, wait_until="domcontentloaded", timeout=60000)
                 
-                # Wait a bit for page to fully render (Notion can be slow to render)
-                page.wait_for_timeout(2000)
+                # Wait for page to fully render (Notion can be slow to render)
+                # Look for the main content area
+                try:
+                    page.wait_for_selector("div.notion-page-content", timeout=10000)
+                except:
+                    # If selector not found, just wait a bit
+                    pass
+                
+                page.wait_for_timeout(3000)
                 
                 # Determine the correct modifier key based on OS
                 system = platform.system()
