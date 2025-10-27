@@ -61,6 +61,14 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 uv sync
 ```
 
+### 4. Install Playwright Browser (for Notion tools)
+
+After installing dependencies, you need to install the Chromium browser for Playwright:
+
+```bash
+playwright install chromium
+```
+
 ## MCP Configuration
 
 Edit your Claude config (`~/Library/Application Support/Claude/claude_desktop_config.json`) or Cursor config (`~/.cursor/mcp.json`):
@@ -122,12 +130,20 @@ Performs OCR on a base64 encoded image.
 - **Parameter:** `base64_image` (string) - Base64 encoded string of the image
 - **Returns:** Extracted text from the image
 
+### `read_notion_markdown`
+
+Extracts markdown content from a Notion published site URL.
+
+- **Parameter:** `notion_url` (string) - The full URL of the Notion published site (must be `notion.site`, not `notion.so`)
+- **Returns:** The extracted markdown content as a string
+
 ## Usage Examples
 
 - "Extract text from image at /path/to/screenshot.png"
 - "Read the text from this image: [base64 string]"
 - "What does the text say in captcha.jpg?"
 - "OCR this receipt image and extract the total amount"
+- "Read the markdown from this Notion page: https://example.notion.site/..."
 
 ## About ParagonOS
 

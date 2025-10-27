@@ -2,6 +2,7 @@
 
 from mcp.server.fastmcp import FastMCP
 from .tools.ocr.ocr_tools import register_ocr_tools
+from .tools.notion.notion_tools import register_notion_tools
 
 
 def main() -> None:
@@ -13,6 +14,9 @@ def main() -> None:
     
     # Register OCR tools
     register_ocr_tools(mcp)
+    
+    # Register Notion tools
+    register_notion_tools(mcp)
     
     # Run the server
     mcp.run()

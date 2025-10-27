@@ -1,3 +1,4 @@
 mcp[cli]
 google-genai
 Pillow
+playwright>=1.40.0

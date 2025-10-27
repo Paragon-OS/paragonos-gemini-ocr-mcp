@@ -1,6 +1,6 @@
 """MCP tool implementations organized by domain."""
 
-from . import ocr
+from . import ocr, notion
 
-__all__ = ["ocr"]
+__all__ = ["ocr", "notion"]
 
