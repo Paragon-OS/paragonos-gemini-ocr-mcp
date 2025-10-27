@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.scripts]
-misc-tools-mcp = "misc_tools_mcp:main"
+misc-tools-mcp = "misc_tools_mcp.main:main"
 
 [build-system]
 requires = ["hatchling"]
